@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 상반기 리영어 학생 성적 보고서 - 정서형</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.25);
+        }
+    </style>
+</head>
+<body class="pb-12 antialiased selection:bg-sky-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800 px-4 py-3.5 mb-6">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-xs px-2.5 py-1 rounded-full uppercase tracking-wider">LeEnglish</span>
+                <span class="text-xs text-slate-400 font-medium">리영어 Studio</span>
+            </div>
+            <div class="text-xs text-sky-400 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-calendar-check text-[10px]"></i> 2026 상반기
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 space-y-6">
+
+        <section data-aos="fade-up" class="glass-card rounded-3xl p-6 relative overflow-hidden glow-effect border-slate-700/50">
+            <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-sky-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-xs font-semibold text-sky-400 uppercase tracking-widest">Academic Report</span>
+                    <h1 class="text-2xl font-extrabold text-white mt-0.5">정서형 <span class="text-sm font-normal text-slate-400">(Jeong Seo-hyeong)</span></h1>
+                    <span class="inline-block mt-1 bg-slate-800 text-slate-300 text-[11px] px-2.5 py-0.5 rounded-md border border-slate-700">초등학교 2학년</span>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400 to-sky-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-teal-500/30">
+                    SH
+                </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-400"><i class="fa-solid fa-book-open text-sky-400 mr-1.5"></i>수강 과정</span>
+                    <span class="font-medium text-slate-200">초등 기초 음가 & 북뮤지엄 음구조 체득</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-400"><i class="fa-solid fa-user-tie text-sky-400 mr-1.5"></i>지도 원장</span>
+                    <span class="font-medium text-slate-200">Kelly Lim 원장</span>
+                </div>
+                <div class="pt-2 border-t border-slate-800">
+                    <span class="text-slate-400 block mb-1"><i class="fa-solid fa-bullseye text-sky-400 mr-1.5"></i>학습 목표</span>
+                    <p class="text-slate-300 leading-relaxed font-normal">음소 인지(Phonemic Awareness) 다지기, Sight Words 자립 독해 완성, 음성-철자 매핑 능력 및 음가 디코딩 훈련</p>
+                </div>
+            </div>
+        </section>
+
+        <section data-aos="fade-up" class="glass-card rounded-3xl p-5 border-slate-800">
+            <h2 class="text-base font-bold text-white mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-chart-pie text-sky-400"></i> 영역별 성취도 분석
+            </h2>
+            <p class="text-xs text-slate-400 mb-4">6개 핵심 활동 영역의 종합 성취 레이더 지표입니다.</p>
+            
+            <div class="relative w-full h-64 flex items-center justify-center">
+                <canvas id="seohyeongChart"></canvas>
+            </div>
+        </section>
+
+        <section data-aos="fade-up" class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-sky-400"></i> 영역별 세부 수행 평가
+                </h2>
+                <span class="text-xs text-slate-400">터치하여 내용 펼치기</span>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act1')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-ear-listen"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">파닉스 & 음소 인지</div>
+                            <div class="text-sm font-bold text-white">Phonics & Sound-Mapping</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-sky-500/20 text-sky-300 text-xs font-bold px-2.5 py-1 rounded-full">96%</span>
+                        <i id="icon-act1" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act1" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Spotlight on Phonics, 음성-철자 조합 훈련</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 발음 음성 청취 후 해당 음소 철자 인지(예: 'restaurant' 발음 시 /r/→R, /s/→S, /t/→T 연결), 뛰어난 음소 청각 디코딩 발달</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act2')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">기초 원서 다독</div>
+                            <div class="text-sm font-bold text-white">Book Museum</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-indigo-500/20 text-indigo-300 text-xs font-bold px-2.5 py-1 rounded-full">92%</span>
+                        <i id="icon-act2" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act2" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Starfall Early Phonics Readers (Gus the Duck 등)</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 가장 기초적인 파닉스 수준 원서 교재 활용, 그림 맥락 및 보교 자료와 함께 단어 단위 독해 및 독서 흥미 유발</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act3')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">스피킹 & 낭독</div>
+                            <div class="text-sm font-bold text-white">Speaking & Sight Words</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-full">93%</span>
+                        <i id="icon-act3" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act3" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Sight Word Chant & Read, Storybook Guided Speaking</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 시각 어휘(Sight Words) 스스로 읽기 매핑 완료, 가이드 소리 내어 읽기를 통해 자립적 리딩으로의 이행 단계를 적극 수행</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act4')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">어휘 필사 & 철자</div>
+                            <div class="text-sm font-bold text-white">Writing & Tracing</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-purple-500/20 text-purple-300 text-xs font-bold px-2.5 py-1 rounded-full">91%</span>
+                        <i id="icon-act4" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act4" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Sight Word Practice Sheet, 알파벳 획순 & 음성 필사</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 핵심 고빈도 어휘(Sight Words) 반복 트레이싱 및 정밀 필사, 음가를 떠올리며 철자를 정갈하게 적는 쓰기 근육 정립</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act5')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-[#00d2d3]"></i><i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">기초 어휘 영한/한영 매핑</div>
+                            <div class="text-sm font-bold text-white">Eng-Kor Vocabulary Words</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-teal-500/20 text-teal-300 text-xs font-bold px-2.5 py-1 rounded-full">88%</span>
+                        <i id="icon-act5" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act5" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Vocabulary Translation Sheet, Word Unscramble</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 문장 이전 단계 단어 수준 직관적 영한 번역 및 우리말 어휘 제시 시 해당 영어 단어 철자 조합/짚어내기 완수</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border-slate-800 transition-all">
+                <button onclick="toggleAccordion('act6')" class="w-full p-4 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400">듣기 & 음가 받아쓰기</div>
+                            <div class="text-sm font-bold text-white">Listening & Dictation</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-amber-500/20 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">90%</span>
+                        <i id="icon-act6" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <div id="act6" class="hidden px-4 pb-4 pt-1 text-xs text-slate-300 space-y-2 border-t border-slate-800/50 bg-slate-900/40">
+                    <p><strong class="text-slate-200">주요 교재:</strong> Listen & Write Phonics, Sight Word Dictation</p>
+                    <p><strong class="text-slate-200">세부 평가:</strong> 원어민 음성을 듣고 첫소리/끝소리 자음 및 Sight Words 받아쓰기, 소리를 문자로 변환하는 감각 체화 완료</p>
+                </div>
+            </div>
+        </section>
+
+        <section data-aos="fade-up" class="glass-card rounded-3xl p-5 border-slate-800">
+            <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-timeline text-sky-400"></i> 상반기 월별 성장 로드맵
+            </h2>
+
+            <div class="relative border-l-2 border-sky-500/30 ml-3 space-y-6">
+                <div class="relative pl-6">
+                    <div class="absolute -left-2 top-0.5 w-4 h-4 rounded-full bg-sky-500 border-4 border-slate-900"></div>
+                    <div class="text-xs font-bold text-sky-400">1월 ~ 2월</div>
+                    <div class="text-sm font-semibold text-white">알파벳 음가 & Sight Words 인지 (Phonics Foundation)</div>
+                    <ul class="text-xs text-slate-300 mt-1.5 space-y-1 list-disc list-inside">
+                        <li>알파벳 자음/모음 음가 소리 조합 익히기</li>
+                        <li>고빈도 시각 어휘(Sight Words) 낱말 카드 인지 및 Trace 시작</li>
+                        <li>소리 내어 읽기(Guided Reading)를 통한 리딩 흥미 형성</li>
+                    </ul>
+                </div>
+
+                <div class="relative pl-6">
+                    <div class="absolute -left-2 top-0.5 w-4 h-4 rounded-full bg-indigo-500 border-4 border-slate-900"></div>
+                    <div class="text-xs font-bold text-indigo-400">3월 ~ 4월</div>
+                    <div class="text-sm font-semibold text-white">Sight Words 자립 읽기 & 단어 매핑 (Sight Word Mastery)</div>
+                    <ul class="text-xs text-slate-300 mt-1.5 space-y-1 list-disc list-inside">
+                        <li>주요 Sight Words를 듣거나 보았을 때 스스로 읽어내는 능력 완성</li>
+                        <li>단어 수준의 기초 영한/한영 뜻 매핑 워크시트 완수</li>
+                        <li>북뮤지엄 기초 파닉스 원서 정독 & 그림-단어 직관적 연결</li>
+                    </ul>
+                </div>
+
+                <div class="relative pl-6">
+                    <div class="absolute -left-2 top-0.5 w-4 h-4 rounded-full bg-teal-500 border-4 border-slate-900"></div>
+                    <div class="text-xs font-bold text-teal-400">5월 ~ 6월</div>
+                    <div class="text-sm font-semibold text-white">음소 청각 디코딩 발달 (Phonemic Awareness Growth)</div>
+                    <ul class="text-xs text-slate-300 mt-1.5 space-y-1 list-disc list-inside">
+                        <li>음성 소리만 듣고 알파벳 구성 철자를 유추하는 음소 인지 정립</li>
+                        <li>긴 어휘(예: restaurant) 발음 청취 시 R, S, T 철자 포함을 능숙히 인지</li>
+                        <li>어휘 단위 쓰기 및 받아쓰기(Dictation) 완성도 향상</li>
+                    </ul>
+                </div>
+
+                <div class="relative pl-6">
+                    <div class="absolute -left-2 top-0.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-slate-900"></div>
+                    <div class="text-xs font-bold text-emerald-400">7월 ~ 8월</div>
+                    <div class="text-sm font-semibold text-white">문장 독해 도약 준비 (Pre-Reading Fluency)</div>
+                    <ul class="text-xs text-slate-300 mt-1.5 space-y-1 list-disc list-inside">
+                        <li>단어 깨치기를 넘어 단문 전체 읽기(Self-Reading)로 넘어가는 길목 도달</li>
+                        <li>파닉스 규칙과 Sight Words가 결합된 기초 리더스 유창성 확장</li>
+                        <li>하반기 스스로 문장 읽기 및 기초 영작 단계로의 확실한 이행 기반 마련</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section data-aos="fade-up" class="glass-card rounded-3xl p-5 border-slate-800 bg-gradient-to-b from-slate-800/80 to-slate-900/90">
+            <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-quote-left text-sky-400"></i> 지도 원장 종합 총평
+            </h2>
+            <div class="text-xs font-semibold text-sky-300 bg-sky-500/10 p-2.5 rounded-xl mb-3 border border-sky-500/20">
+                "뛰어난 음소 인지 청각 감각과 Sight Words 자립 독해로 스스로 읽기를 깨쳐가는 기쁨"
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed space-y-2">
+                정서형 학생은 초등학교 2학년 상반기 동안 영어의 소리와 문자를 연결하는 <strong class="text-white">음소 인지(Phonemic Awareness) 능력</strong>에서 놀라운 성장을 보여주었습니다.<br><br>
+                특히 'restaurant'와 같이 다소 긴 단어의 발음만 듣고도 /r/ 소리에서의 <strong class="text-sky-300">R</strong>, /s/와 /t/ 소리에서의 <strong class="text-sky-300">S, T</strong> 철자를 정확히 짚어내는 감각은 서형 학생이 소리-철자 매핑의 원리를 매우 깊이 이해하고 있음을 보여주는 훌륭한 신호입니다.<br><br>
+                현재 Sight Words를 스스로 정교하게 읽어내며 단어 수준의 영한/한영 전환을 탄탄히 다진 만큼, 하반기에는 이 뛰어난 소리 인지 감각을 바탕으로 책 전체 문장을 스스로 당당하게 읽어내는 '자립적 독해 리더'로 단단히 성장하도록 정성껏 밀착 지도하겠습니다.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-700/50 flex items-center justify-between text-[11px] text-slate-400">
+                <span>LeEnglish Studio</span>
+                <span class="text-sky-400 font-medium">원장 Kelly Lim</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-[11px] text-slate-500 mt-8 mb-4">
+        © 2026 LeEnglish Studio. All rights reserved.
+    </footer>
+
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        const ctx = document.getElementById('seohyeongChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['음소인지/파닉스', '기초원서다독', 'SightWords낭독', '어휘필사/철자', '단어영한/한영', '듣기/음가받아쓰기'],
+                datasets: [{
+                    label: '성취도 (%)',
+                    data: [96, 92, 93, 91, 88, 90],
+                    backgroundColor: 'rgba(20, 184, 166, 0.25)',
+                    borderColor: '#2dd4bf',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#38bdf8',
+                    pointBorderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        pointLabels: { color: '#94a3b8', font: { size: 10, family: 'Pretendard' } },
+                        ticks: { display: false, min: 60, max: 100 }
+                    }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>
